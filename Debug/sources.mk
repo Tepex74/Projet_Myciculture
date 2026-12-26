@@ -25,7 +25,6 @@ SUBDIRS := \
 Lib/Application \
 Lib/Components/DS18B20 \
 Lib/Components/SX1272 \
-Lib/Protocols/I2C \
 Lib/Protocols/ONEWIRE \
 Lib/Protocols/SPI \
 Src \

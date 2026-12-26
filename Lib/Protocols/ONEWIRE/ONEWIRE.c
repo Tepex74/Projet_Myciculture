@@ -1,7 +1,7 @@
 #include <stdint.h>
 #include <stm32f446xx.h>
-#include "GPIO.h"
-#include "TIMER.h"
+#include "gpio.h"
+#include "timer.h"
 #include "ONEWIRE.h"
 
 static void    ONEWIRE_Writebit0(ONEWIRE_PINOUT* onewire_Pinout);

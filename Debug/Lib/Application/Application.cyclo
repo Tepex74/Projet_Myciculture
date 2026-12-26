@@ -1,4 +1,7 @@
-../Lib/Application/Application.c:9:6:App_Init	1
-../Lib/Application/Application.c:15:7:App_Temperature	1
-../Lib/Application/Application.c:21:10:App_Luminosite	4
-../Lib/Application/Application.c:34:6:App_Blinking_Led	1
+../Lib/Application/Application.c:11:6:App_Init	1
+../Lib/Application/Application.c:18:7:App_Temperature	1
+../Lib/Application/Application.c:24:10:App_Luminosite	4
+../Lib/Application/Application.c:37:6:App_Blinking_Led	1
+../Lib/Application/Application.c:42:9:App_InitLora	2
+../Lib/Application/Application.c:50:9:App_SendLora	1
+../Lib/Application/Application.c:57:9:App_ReceiveLora	1

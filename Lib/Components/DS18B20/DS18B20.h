@@ -3,6 +3,10 @@
 
 #include <ONEWIRE.h>
 
+/* Valeur brute renvoyee si le capteur ne repond pas */
+#define DS18B20_ABSENT	(-32768)
+
+/* Renvoie la valeur brute : degres C x 16 */
 float DS18B20_GetTemperature(ONEWIRE_PINOUT* onewire_Pinout);
 
 #endif

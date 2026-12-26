@@ -3,14 +3,14 @@
 #include "timer.h"
 #include "ONEWIRE.h"
 #include "DS18B20.h"
-#include "GPIO.h"
+#include "gpio.h"
 
 float DS18B20_GetTemperature(ONEWIRE_PINOUT* onewire_Pinout){
 
 	uint8_t component = 0;
 	uint8_t temperature_MSB = 0;
 	uint8_t temperature_LSB = 0;
-	uint16_t temperature = 0;
+	int16_t temperature = DS18B20_ABSENT;
 
 	component = ONEWIRE_Reset(onewire_Pinout);
 
@@ -21,7 +21,7 @@ float DS18B20_GetTemperature(ONEWIRE_PINOUT* onewire_Pinout){
 
 		ONEWIRE_WriteByte(onewire_Pinout,0xCC);
 		ONEWIRE_WriteByte(onewire_Pinout,0x44);
-		delay_us(94000);
+		delay_us(750000);		// conversion 12 bits (reglage par defaut) : 750 ms max
 
 		ONEWIRE_Reset(onewire_Pinout);
 

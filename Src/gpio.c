@@ -5,12 +5,14 @@
 
 void GPIO_Init(void){
 	/* Clock Init */
-	RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN | RCC_AHB1ENR_GPIOCEN;
+	RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN | RCC_AHB1ENR_GPIOBEN | RCC_AHB1ENR_GPIOCEN;
 
 	/* GPIO Init */
-	GPIOA->MODER |= OUTPUT_MODE <<10;		// PA5 Output LED
+	LED_PORT->MODER &= ~(3U << (LED_PIN*2));
+	LED_PORT->MODER |= OUTPUT_MODE << (LED_PIN*2);	// PA4 Output LED
 	GPIOC->MODER |= INPUT_MODE	<< 26;		// PC13 Input Push-Button
 
+	/* PA8 : bus OneWire, sortie open-drain + pull-up */
 	GPIOA->MODER &= ~(3U <<(8*2));
 	GPIOA->MODER |= (1U <<(8*2));
 
@@ -38,13 +40,15 @@ uint16_t GPIO_ReadPin(GPIO_TypeDef* GPIO, uint16_t pin){
 }
 
 void GPIO_Pullup(GPIO_TypeDef* GPIO, uint16_t pin){
-	GPIO->PUPDR |= 01 << (pin*2);
+	GPIO->PUPDR &= ~(3U << (pin*2));
+	GPIO->PUPDR |=  (1U << (pin*2));
 }
 
 void GPIO_Pulldown(GPIO_TypeDef* GPIO, uint16_t pin){
-	GPIO->PUPDR |= 10 << (pin*2);
+	GPIO->PUPDR &= ~(3U << (pin*2));
+	GPIO->PUPDR |=  (2U << (pin*2));
 }
 
 void GPIO_Nopull(GPIO_TypeDef* GPIO, uint16_t pin){
-	GPIO->PUPDR |= 00 << (pin*2);
+	GPIO->PUPDR &= ~(3U << (pin*2));
 }

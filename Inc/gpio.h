@@ -4,6 +4,10 @@
 #include <stdint.h>
 #include <stm32f446xx.h>
 
+/* LED d'activite : PA4 (A2). PA5 (LD2) est pris par l'horloge SPI */
+#define LED_PORT	GPIOA
+#define LED_PIN		4
+
 void GPIO_Init(void);
 
 void 		GPIO_SetPin(GPIO_TypeDef* GPIO, uint16_t pin);
