@@ -8,7 +8,7 @@
 
 void SPI1_Init(void);
 
-uint8_t SPI1_TransmitReceive(uint8_t spiData);
+uint8_t SPI1_TransmitReceive(uint8_t x_uint8_spiData);
 
 void SPI1_ResetSS(void);
 

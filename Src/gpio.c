@@ -22,33 +22,33 @@ void GPIO_Init(void){
 }
 
 
-void GPIO_SetPin(GPIO_TypeDef* GPIO, uint16_t pin){
-	GPIO->ODR |= 1 << pin ;
+void GPIO_SetPin(GPIO_TypeDef* x_Typedef_GPIO, uint16_t x_uint16_pin){
+	x_Typedef_GPIO->ODR |= 1 << x_uint16_pin ;
 }
 
-void GPIO_ResetPin(GPIO_TypeDef* GPIO, uint16_t pin){
-	GPIO->ODR &= ~(1 << pin) ;
+void GPIO_ResetPin(GPIO_TypeDef* x_Typedef_GPIO, uint16_t x_uint16_pin){
+	x_Typedef_GPIO->ODR &= ~(1 << x_uint16_pin) ;
 }
 
-void GPIO_TogglePin(GPIO_TypeDef* GPIO, uint16_t pin){
-	GPIO->ODR ^= 1 << pin ;
+void GPIO_TogglePin(GPIO_TypeDef* x_Typedef_GPIO, uint16_t x_uint16_pin){
+	x_Typedef_GPIO->ODR ^= 1 << x_uint16_pin ;
 }
 
-uint16_t GPIO_ReadPin(GPIO_TypeDef* GPIO, uint16_t pin){
-	if((GPIO->IDR & (1 << pin)) !=0)	return 1;
+uint16_t GPIO_ReadPin(GPIO_TypeDef* x_Typedef_GPIO, uint16_t x_uint16_pin){
+	if((x_Typedef_GPIO->IDR & (1 << x_uint16_pin)) !=0)	return 1;
 	else 								return 0;
 }
 
-void GPIO_Pullup(GPIO_TypeDef* GPIO, uint16_t pin){
-	GPIO->PUPDR &= ~(3U << (pin*2));
-	GPIO->PUPDR |=  (1U << (pin*2));
+void GPIO_Pullup(GPIO_TypeDef* x_Typedef_GPIO, uint16_t x_uint16_pin){
+	x_Typedef_GPIO->PUPDR &= ~(3U << (x_uint16_pin*2));
+	x_Typedef_GPIO->PUPDR |=  (1U << (x_uint16_pin*2));
 }
 
-void GPIO_Pulldown(GPIO_TypeDef* GPIO, uint16_t pin){
-	GPIO->PUPDR &= ~(3U << (pin*2));
-	GPIO->PUPDR |=  (2U << (pin*2));
+void GPIO_Pulldown(GPIO_TypeDef* x_Typedef_GPIO, uint16_t x_uint16_pin){
+	x_Typedef_GPIO->PUPDR &= ~(3U << (x_uint16_pin*2));
+	x_Typedef_GPIO->PUPDR |=  (2U << (x_uint16_pin*2));
 }
 
-void GPIO_Nopull(GPIO_TypeDef* GPIO, uint16_t pin){
-	GPIO->PUPDR &= ~(3U << (pin*2));
+void GPIO_Nopull(GPIO_TypeDef* x_Typedef_GPIO, uint16_t x_uint16_pin){
+	x_Typedef_GPIO->PUPDR &= ~(3U << (x_uint16_pin*2));
 }

@@ -1,7 +1,0 @@
-../Lib/Components/SX1272/SX1272.c:38:6:SX1272_StartRx	8	static
-../Lib/Components/SX1272/SX1272.c:47:9:SX1272_Receive	32	static
-../Lib/Components/SX1272/SX1272.c:68:9:SX1272_Init	8	static
-../Lib/Components/SX1272/SX1272.c:94:9:SX1272_SendLora	24	static
-../Lib/Components/SX1272/SX1272.c:114:6:SX1272_WriteReg	16	static
-../Lib/Components/SX1272/SX1272.c:121:9:SX1272_ReadReg	24	static
-../Lib/Components/SX1272/SX1272.c:130:6:SX1272_Dump	80	static

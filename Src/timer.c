@@ -3,7 +3,7 @@
 #include "timer.h"
 
 uint32_t SystemCoreClock = 16000000;
-volatile uint32_t ticks = 0;
+volatile uint32_t g_uint32_ticks = 0;
 
 //////////////////////////////////////////////
 ////////////// SYSTICK TIMER /////////////////
@@ -15,17 +15,17 @@ void SYSTICK_Init(void){
 
 /**
  * Millisecond delays with Systick Timer, blocking function
- * @param delay : milliseconds to wait
+ * @param x_uint32_Delay : milliseconds to wait
  */
-void SYSTICK_Delay(uint32_t Delay)
+void SYSTICK_Delay(uint32_t x_uint32_Delay)
 {
-	uint32_t tickstart = SYSTICK_Get();
+	uint32_t l_uint32_tickstart = SYSTICK_Get();
 
-	while((SYSTICK_Get() - tickstart) < Delay);
+	while((SYSTICK_Get() - l_uint32_tickstart) < x_uint32_Delay);
 }
 
 uint32_t SYSTICK_Get(void){
-	return ticks;
+	return g_uint32_ticks;
 }
 
 //////////////////////////////////////////////
@@ -42,20 +42,20 @@ void DWT_Init(void)
 
 /**
  * Microsecond delays with DW Timer, blocking function
- * @param _us : microseconds to wait
+ * @param x_uint32_us : microseconds to wait
  */
-void DWT_Delay(uint32_t _us)
+void DWT_Delay(uint32_t x_uint32_us)
 {
-	uint32_t startTick  = DWT->CYCCNT;
-	uint32_t targetTick = DWT->CYCCNT + _us * (SystemCoreClock/1000000);
+	uint32_t l_uint32_startTick  = DWT->CYCCNT;
+	uint32_t l_uint32_targetTick = DWT->CYCCNT + x_uint32_us * (SystemCoreClock/1000000);
 
 	// No overflow
-	if (targetTick > startTick)
-		while (DWT->CYCCNT < targetTick);
+	if (l_uint32_targetTick > l_uint32_startTick)
+		while (DWT->CYCCNT < l_uint32_targetTick);
 
 	// With overflow
 	else
-		while (DWT->CYCCNT > startTick || DWT->CYCCNT < targetTick);
+		while (DWT->CYCCNT > l_uint32_startTick || DWT->CYCCNT < l_uint32_targetTick);
 
 }
 
@@ -77,9 +77,9 @@ void TIM2_Init(void){
 	TIM2->CR1 |= TIM_CR1_CEN;
 }
 
-void delay_us(uint32_t micro){
-	uint32_t start = TIM2->CNT;
-	while((TIM2->CNT- start) <= micro){}
+void delay_us(uint32_t x_uint32_micro){
+	uint32_t l_uint32_start = TIM2->CNT;
+	while((TIM2->CNT- l_uint32_start) <= x_uint32_micro){}
 }
 
 //////////////////////////////////////////////
@@ -116,6 +116,6 @@ void PWM_Init(void){
 	TIM5->CR1 |= TIM_CR1_CEN;
 }
 
-void PWM_SetDuty(uint16_t duty_pourmille){   // 0 à 1000
-	TIM5->CCR2 = duty_pourmille;
+void PWM_SetDuty(uint16_t x_uint16_duty_pourmille){   // 0 à 1000
+	TIM5->CCR2 = x_uint16_duty_pourmille;
 }

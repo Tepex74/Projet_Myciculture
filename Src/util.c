@@ -6,8 +6,8 @@
 
 
 /* Send on USART2 PA2*/
-int __io_putchar(int ch){
-	USART2_TransmitChar(ch);
+int __io_putchar(int x_int_ch){
+	USART2_TransmitChar(x_int_ch);
 	return 0;
 }
 

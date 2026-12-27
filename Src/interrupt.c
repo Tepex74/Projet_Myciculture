@@ -3,11 +3,11 @@
 #include "stm32f446xx.h"
 #include "interrupt.h"
 
-extern volatile uint32_t ticks;
+extern volatile uint32_t g_uint32_ticks;
 
 // Interrupt Handler for SysTick Interrupt
 void SysTick_Handler(void){
-	ticks++;
+	g_uint32_ticks++;
 }
 
 ////////////////    HOW TO SETUP INTERUPT ?   ///////////

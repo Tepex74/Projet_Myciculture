@@ -44,25 +44,25 @@ void SX1272_StartRx(void){
 }
 
 // Renvoie le nombre d'octets reçus, 0 si rien, -1 si erreur CRC
-int16_t SX1272_Receive(uint8_t *buf, uint8_t maxLen){
-	uint8_t irq = SX1272_ReadReg(REG_IRQ_FLAGS);	//Lecture du registre d'interuption
+int16_t SX1272_Receive(uint8_t *x_uint8_buf, uint8_t x_uint8_maxLen){
+	uint8_t l_uint8_irq = SX1272_ReadReg(REG_IRQ_FLAGS);	//Lecture du registre d'interuption
 
-	if(!(irq & IRQ_RX_DONE)) return 0;              // Si irq et flag de fin de reception = 0, pas encore de paquet
+	if(!(l_uint8_irq & IRQ_RX_DONE)) return 0;              // Si irq et flag de fin de reception = 0, pas encore de paquet
 
 	SX1272_WriteReg(REG_IRQ_FLAGS, 0xFF);           // effacer les drapeaux
 
-	if(irq & IRQ_CRC_ERROR) return -1;              // Si message reçu et CRC donne 1, paquet corrompu
+	if(l_uint8_irq & IRQ_CRC_ERROR) return -1;              // Si message reçu et CRC donne 1, paquet corrompu
 
-	uint8_t len = SX1272_ReadReg(REG_RX_NB_BYTES);	// Recuperation de la taille de message reçu
-	if(len > maxLen){								// Si la longueur > Max longueur
-		len = maxLen;								// on la coupe à la taille de Max longueur
+	uint8_t l_uint8_len = SX1272_ReadReg(REG_RX_NB_BYTES);	// Recuperation de la taille de message reçu
+	if(l_uint8_len > x_uint8_maxLen){								// Si la longueur > Max longueur
+		l_uint8_len = x_uint8_maxLen;								// on la coupe à la taille de Max longueur
 	}
 
 	SX1272_WriteReg(REG_FIFO_ADDR_PTR, SX1272_ReadReg(REG_FIFO_RX_CURRENT)); // Placer le pointeur sur le début du paquet reçu
-	for(uint8_t i = 0; i < len; i++){				//
-		buf[i] = SX1272_ReadReg(REG_FIFO);			//
+	for(uint8_t i = 0; i < l_uint8_len; i++){				//
+		x_uint8_buf[i] = SX1272_ReadReg(REG_FIFO);			//
 	}												//recuperation du message reçu octets par octets
-	return len;										// retourne la taille
+	return l_uint8_len;										// retourne la taille
 }
 
 uint8_t SX1272_Init(void){
@@ -91,46 +91,46 @@ uint8_t SX1272_Init(void){
 }
 
 // Renvoie 1 si le message est parti, 0 si le module ne repond pas
-uint8_t SX1272_SendLora(uint8_t *data, uint8_t len){
+uint8_t SX1272_SendLora(uint8_t *x_uint8_data, uint8_t x_uint8_len){
 	SX1272_WriteReg(REG_OPMODE, MODE_LORA | MODE_STDBY);		//Change operating mode to Lora
 
 	SX1272_WriteReg(REG_FIFO_ADDR_PTR, 0x00);					//Place le pointer en début du buffer FIFO
-	for(uint8_t i = 0; i < len; i++){							//
-		SX1272_WriteReg(REG_FIFO, data[i]);						//
+	for(uint8_t i = 0; i < x_uint8_len; i++){							//
+		SX1272_WriteReg(REG_FIFO, x_uint8_data[i]);						//
 	}															//Remplis la FIFO du SX1272
-	SX1272_WriteReg(REG_PAYLOAD_LENGTH, len);					//Indique la taille du message
+	SX1272_WriteReg(REG_PAYLOAD_LENGTH, x_uint8_len);					//Indique la taille du message
 
 	SX1272_WriteReg(REG_IRQ_FLAGS, 0xFF);						//Efface les précédents flag d'interuption
 	SX1272_WriteReg(REG_OPMODE, MODE_LORA | MODE_TX);			//Debut de transmission
 
-	uint32_t debut = SYSTICK_Get();
+	uint32_t l_uint32_debut = SYSTICK_Get();
 	while(!(SX1272_ReadReg(REG_IRQ_FLAGS) & IRQ_TX_DONE)){		//Attend la fin de transmission
-		if((SYSTICK_Get() - debut) > TX_TIMEOUT_MS) return 0;	//Evite de bloquer tout le programme
+		if((SYSTICK_Get() - l_uint32_debut) > TX_TIMEOUT_MS) return 0;	//Evite de bloquer tout le programme
 	}
 	SX1272_WriteReg(REG_IRQ_FLAGS, IRQ_TX_DONE);				//Efface le flag de fin de transmission
 	return 1;
 }
 
-void SX1272_WriteReg(uint8_t regAddr, uint8_t regData){
+void SX1272_WriteReg(uint8_t x_uint8_regAddr, uint8_t x_uint8_regData){
 	SPI1_ResetSS();
-	SPI1_TransmitReceive(regAddr | 0x80);
-	SPI1_TransmitReceive(regData);
+	SPI1_TransmitReceive(x_uint8_regAddr | 0x80);
+	SPI1_TransmitReceive(x_uint8_regData);
 	SPI1_SetSS();
 }
 
-uint8_t SX1272_ReadReg(uint8_t regAddr){
-	uint8_t answer = 0;
+uint8_t SX1272_ReadReg(uint8_t x_uint8_regAddr){
+	uint8_t l_uint8_answer = 0;
 	SPI1_ResetSS();
-	SPI1_TransmitReceive(regAddr & 0x7F);
-	answer = SPI1_TransmitReceive(0xAD);
+	SPI1_TransmitReceive(x_uint8_regAddr & 0x7F);
+	l_uint8_answer = SPI1_TransmitReceive(0xAD);
 	SPI1_SetSS();
-	return answer;
+	return l_uint8_answer;
 }
 
-void SX1272_Dump(const char *etape){
+void SX1272_Dump(const char *x_char_etape){
 	printf("[%s] Version=0x%02X OpMode=0x%02X Frf=0x%02X%02X%02X PaCfg=0x%02X "
 	       "Mod1=0x%02X Mod2=0x%02X Irq=0x%02X\r\n",
-	       etape,
+	       x_char_etape,
 	       SX1272_ReadReg(REG_VERSION),
 	       SX1272_ReadReg(REG_OPMODE),
 	       SX1272_ReadReg(REG_FRF_MSB), SX1272_ReadReg(REG_FRF_MID), SX1272_ReadReg(REG_FRF_LSB),

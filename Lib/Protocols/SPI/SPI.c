@@ -32,9 +32,9 @@ void SPI1_Init(void){
 	SPI1->CR1 |= SPI_CR1_SPE;              // activer le SPI en dernier
 }
 
-uint8_t SPI1_TransmitReceive(uint8_t spiData){
+uint8_t SPI1_TransmitReceive(uint8_t x_uint8_spiData){
 	while(!(SPI1->SR & SPI_SR_TXE));      // attendre que le buffer TX soit libre
-	*(volatile uint8_t *)&SPI1->DR = spiData;  // écriture 8 bits
+	*(volatile uint8_t *)&SPI1->DR = x_uint8_spiData;  // écriture 8 bits
 	while(!(SPI1->SR & SPI_SR_RXNE));     // attendre la réception
 	return *(volatile uint8_t *)&SPI1->DR;
 }

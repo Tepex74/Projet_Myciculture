@@ -18,8 +18,8 @@ void USART2_Init(void){
 }
 
 
-void USART2_TransmitChar(uint8_t data){
-	USART2->DR = data;
+void USART2_TransmitChar(uint8_t x_uint8_data){
+	USART2->DR = x_uint8_data;
 	while( (USART2->SR & USART_SR_TXE)==0 );
 }
 

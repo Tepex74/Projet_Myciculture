@@ -4,56 +4,54 @@
 #include "timer.h"
 #include "ONEWIRE.h"
 
-static void    ONEWIRE_Writebit0(ONEWIRE_PINOUT* onewire_Pinout);
-static void    ONEWIRE_Writebit1(ONEWIRE_PINOUT* onewire_Pinout);
-static uint8_t ONEWIRE_Readbit(ONEWIRE_PINOUT* onewire_Pinout);
+static void    ONEWIRE_Writebit0(ONEWIRE_PINOUT* x_TypeStruct_OneWirePinout);
+static void    ONEWIRE_Writebit1(ONEWIRE_PINOUT* x_TypeStruct_OneWirePinout);
+static uint8_t ONEWIRE_Readbit(ONEWIRE_PINOUT* x_TypeStruct_OneWirePinout);
 
-uint8_t ONEWIRE_Reset(ONEWIRE_PINOUT* onewire_Pinout){
+uint8_t ONEWIRE_Reset(ONEWIRE_PINOUT* x_TypeStruct_OneWirePinout){
 
-	uint8_t presence = 3;
+	uint8_t l_uint8_presence = 3;
 
-	GPIO_ResetPin(onewire_Pinout->port,onewire_Pinout->pin);
+	GPIO_ResetPin(x_TypeStruct_OneWirePinout->m_GPIOtypedef_port,x_TypeStruct_OneWirePinout->m_uint16_pin);
 	delay_us(480);
 
-	GPIO_SetPin(onewire_Pinout->port,onewire_Pinout->pin);
+	GPIO_SetPin(x_TypeStruct_OneWirePinout->m_GPIOtypedef_port,x_TypeStruct_OneWirePinout->m_uint16_pin);
 	delay_us(70);
 
-	presence = GPIO_ReadPin(onewire_Pinout->port,onewire_Pinout->pin);
+	l_uint8_presence = GPIO_ReadPin(x_TypeStruct_OneWirePinout->m_GPIOtypedef_port,x_TypeStruct_OneWirePinout->m_uint16_pin);
 	delay_us(410);
 
-	if(presence == 0){
-		presence = 1;
+	if(l_uint8_presence == 0){
+		l_uint8_presence = 1;
 	}
 	else{
-		presence = 0;
+		l_uint8_presence = 0;
 	}
-	return presence;
+	return l_uint8_presence;
 }
 
-void ONEWIRE_WriteByte(ONEWIRE_PINOUT* onewire_Pinout, uint8_t data){
+void ONEWIRE_WriteByte(ONEWIRE_PINOUT* x_TypeStruct_OneWirePinout, uint8_t x_uint8_data){
 
-	int16_t ibcl = 0;
-
-	for (ibcl = 0; ibcl<8; ibcl++){
-		if(data & (1u <<ibcl)){
-			ONEWIRE_Writebit1(onewire_Pinout);
+	for (int16_t ibcl = 0; ibcl<8; ibcl++){
+		if(x_uint8_data & (1u <<ibcl)){
+			ONEWIRE_Writebit1(x_TypeStruct_OneWirePinout);
 		}
 		else{
-			ONEWIRE_Writebit0(onewire_Pinout);
+			ONEWIRE_Writebit0(x_TypeStruct_OneWirePinout);
 		}
 	}
 }
 
-int8_t ONEWIRE_ReadByte(ONEWIRE_PINOUT* onewire_Pinout){
+int8_t ONEWIRE_ReadByte(ONEWIRE_PINOUT* x_TypeStruct_OneWirePinout){
 
-	int8_t byte = 0;
+	int8_t l_int8_byte = 0;
 
 	for(int8_t ibcl = 0; ibcl < 8; ibcl++){
-		if(ONEWIRE_Readbit(onewire_Pinout)){
-			byte |= (1 << ibcl);
+		if(ONEWIRE_Readbit(x_TypeStruct_OneWirePinout)){
+			l_int8_byte |= (1 << ibcl);
 		}
 	}
-	return byte;
+	return l_int8_byte;
 }
 
 
@@ -64,27 +62,27 @@ int8_t ONEWIRE_ReadByte(ONEWIRE_PINOUT* onewire_Pinout){
 
 ////////////////////////////////////////////////////////////////////////////
 
-static void ONEWIRE_Writebit0(ONEWIRE_PINOUT* onewire_Pinout){
-	GPIO_ResetPin(onewire_Pinout->port,onewire_Pinout->pin);
+static void ONEWIRE_Writebit0(ONEWIRE_PINOUT* x_TypeStruct_OneWirePinout){
+	GPIO_ResetPin(x_TypeStruct_OneWirePinout->m_GPIOtypedef_port,x_TypeStruct_OneWirePinout->m_uint16_pin);
 	delay_us(60);
-	GPIO_SetPin(onewire_Pinout->port,onewire_Pinout->pin);
+	GPIO_SetPin(x_TypeStruct_OneWirePinout->m_GPIOtypedef_port,x_TypeStruct_OneWirePinout->m_uint16_pin);
 	delay_us(10);
 }
 
-static void ONEWIRE_Writebit1(ONEWIRE_PINOUT* onewire_Pinout){
-	GPIO_ResetPin(onewire_Pinout->port,onewire_Pinout->pin);
+static void ONEWIRE_Writebit1(ONEWIRE_PINOUT* x_TypeStruct_OneWirePinout){
+	GPIO_ResetPin(x_TypeStruct_OneWirePinout->m_GPIOtypedef_port,x_TypeStruct_OneWirePinout->m_uint16_pin);
 	delay_us(6);
-	GPIO_SetPin(onewire_Pinout->port,onewire_Pinout->pin);
+	GPIO_SetPin(x_TypeStruct_OneWirePinout->m_GPIOtypedef_port,x_TypeStruct_OneWirePinout->m_uint16_pin);
 	delay_us(64);
 }
 
-static uint8_t ONEWIRE_Readbit(ONEWIRE_PINOUT* onewire_Pinout){
-	uint8_t state = 0;
-	GPIO_ResetPin(onewire_Pinout->port,onewire_Pinout->pin);
+static uint8_t ONEWIRE_Readbit(ONEWIRE_PINOUT* x_TypeStruct_OneWirePinout){
+	uint8_t l_uint8_state = 0;
+	GPIO_ResetPin(x_TypeStruct_OneWirePinout->m_GPIOtypedef_port,x_TypeStruct_OneWirePinout->m_uint16_pin);
 	delay_us(1);
-	GPIO_SetPin(onewire_Pinout->port,onewire_Pinout->pin);
+	GPIO_SetPin(x_TypeStruct_OneWirePinout->m_GPIOtypedef_port,x_TypeStruct_OneWirePinout->m_uint16_pin);
 	delay_us(5);
-	state = GPIO_ReadPin(onewire_Pinout->port,onewire_Pinout->pin);
+	l_uint8_state = GPIO_ReadPin(x_TypeStruct_OneWirePinout->m_GPIOtypedef_port,x_TypeStruct_OneWirePinout->m_uint16_pin);
 	delay_us(55);
-	return state;
+	return l_uint8_state;
 }

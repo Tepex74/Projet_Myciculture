@@ -3,7 +3,7 @@
 
 
 void USART2_Init(void);
-void USART2_TransmitChar(uint8_t data);
+void USART2_TransmitChar(uint8_t x_uint8_data);
 uint8_t USART2_ReceiveChar(void);
 
 #endif

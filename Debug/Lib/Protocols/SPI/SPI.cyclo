@@ -1,4 +1,0 @@
-../Lib/Protocols/SPI/SPI.c:3:6:SPI1_Init	1
-../Lib/Protocols/SPI/SPI.c:35:9:SPI1_TransmitReceive	3
-../Lib/Protocols/SPI/SPI.c:42:6:SPI1_ResetSS	1
-../Lib/Protocols/SPI/SPI.c:46:6:SPI1_SetSS	1
